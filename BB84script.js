@@ -57,7 +57,7 @@ const STEPS = [
   },
   {
     label: 'Basis reconciliation',
-    desc: 'Alice and Bob <strong>announce their bases over a public classical channel</strong> — not the bits themselves. They keep only positions where bases matched (shown bright). These form the <strong>sifted key</strong>. Mismatched positions (faded) are discarded — Bob\'s result there was random and useless.',
+    desc: 'Alice and Bob <strong>announce their bases over a public classical channel</strong> - not the bits themselves. They keep only positions where bases matched (shown bright). These form the <strong>sifted key</strong>. Mismatched positions (faded) are discarded - Bob\'s result there was random and useless.',
     show: 'sift',
   },
   {
@@ -67,7 +67,7 @@ const STEPS = [
   },
   {
     label: 'What if Eve was listening?',
-    desc: 'When Eve is enabled above, this is what her interception looks like. <strong>Eve</strong> intercepts each photon mid-channel and measures it in a randomly chosen basis. She guesses wrong ~50% of the time — and each wrong guess <strong>irreversibly collapses the photon\'s quantum state</strong>, forcing her to re-emit a disturbed photon toward Bob. This introduces errors in the sifted key that Alice and Bob can detect. Toggle <em>Include Eve</em> above and re-run to see the error rate spike.',
+    desc: 'When Eve is enabled above, this is what her interception looks like. <strong>Eve</strong> intercepts each photon mid-channel and measures it in a randomly chosen basis. She guesses wrong ~50% of the time - and each wrong guess <strong>irreversibly collapses the photon\'s quantum state</strong>, forcing her to re-emit a disturbed photon toward Bob. This introduces errors in the sifted key that Alice and Bob can detect. Toggle <em>Include Eve</em> above and re-run to see the error rate spike.',
     show: 'eve-explain',
   },
 ];
@@ -338,11 +338,11 @@ function goToStep(i) {
 function getStepsForMode(includeEve) {
   // All steps always shown; last step adjusts desc based on whether Eve is active
   return STEPS.map((s, i) => {
-    let step = {...s, title: `Step ${i + 1} — ${s.label}`};
+    let step = {...s, title: `Step ${i + 1} - ${s.label}`};
     // Personalise the Eve explanation step based on current run
     if (s.show === 'eve-explain' && includeEve) {
-      step.title = `Step ${i + 1} — Eve was listening`;
-      step.desc = '<strong>Eve</strong> was active this run. Her interception is shown above — a middle row of photons measured in her own random bases. Because she guessed wrong ~50% of the time, she re-emitted disturbed photons toward Bob, raising the error rate above the baseline channel noise. If the QBER exceeded ~11%, Alice and Bob would abort and discard this key entirely.';
+      step.title = `Step ${i + 1} - Eve was listening`;
+      step.desc = '<strong>Eve</strong> was active this run. Her interception is shown above - a middle row of photons measured in her own random bases. Because she guessed wrong ~50% of the time, she re-emitted disturbed photons toward Bob, raising the error rate above the baseline channel noise. If the QBER exceeded ~11%, Alice and Bob would abort and discard this key entirely.';
     }
     return step;
   });
@@ -388,8 +388,8 @@ function renderStep() {
     error.textContent = `${errorRate.toFixed(1)}%`;
     updateNoiseNote(errorRate, includeEve);
   } else {
-    sift.textContent  = '—';
-    error.textContent = '—';
+    sift.textContent  = '-';
+    error.textContent = '-';
     noiseNote.classList.remove('visible');
   }
 }
@@ -401,7 +401,7 @@ btnNext.onclick = () => {
     currentStep++;
     renderStep();
   } else {
-    // restart — re-run with same Eve setting that was locked in
+    // restart - re-run with same Eve setting that was locked in
     currentStep = 0;
     simData = runBB84(parseInt(qubits.value), includeEve);
     simData.includeEve = includeEve;
@@ -418,11 +418,11 @@ function updateNoiseNote(errorRate, includeEve) {
   const threshold = 11;
   let msg = '';
   if (errorRate > threshold) {
-    msg = `⚠ Error rate ${errorRate.toFixed(1)}% exceeds the ~11% abort threshold — Eve's presence is statistically detectable. Alice and Bob would discard this key.`;
+    msg = `⚠ Error rate ${errorRate.toFixed(1)}% exceeds the ~11% abort threshold - Eve's presence is statistically detectable. Alice and Bob would discard this key.`;
   } else if (includeEve) {
-    msg = `Error rate ${errorRate.toFixed(1)}% — Eve was present but got lucky with basis choices this run. Repeat with more photons to see the rate rise.`;
+    msg = `Error rate ${errorRate.toFixed(1)}% - Eve was present but got lucky with basis choices this run. Repeat with more photons to see the rate rise.`;
   } else {
-    msg = `Error rate ${errorRate.toFixed(1)}% — baseline channel noise only (no Eve). Real channels typically show 1–5% QBER even without eavesdropping.`;
+    msg = `Error rate ${errorRate.toFixed(1)}% - baseline channel noise only (no Eve). Real channels typically show 1–5% QBER even without eavesdropping.`;
   }
   noiseNote.textContent = msg;
   noiseNote.classList.add('visible');

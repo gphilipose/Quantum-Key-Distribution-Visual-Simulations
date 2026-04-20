@@ -8,7 +8,7 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BB84 — QKD Simulation</title>
+  <title>BB84 - QKD Simulation</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .mode-toggle {
@@ -113,7 +113,7 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
     <div class="hero" style="padding-bottom:40px;">
       <div class="hero-eyebrow">Protocol Simulation</div>
       <h1>BB84</h1>
-      <p>Alice encodes bits as photon polarizations in a randomly chosen basis. Bob measures in his own random basis. They discard bits where their bases differed — leaving a shared secret key.</p>
+      <p>Alice encodes bits as photon polarizations in a randomly chosen basis. Bob measures in his own random basis. They discard bits where their bases differed - leaving a shared secret key.</p>
     </div>
 
     <div class="sim-panel">
@@ -155,11 +155,11 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
       <div class="result">
         <div class="result-box key">
           <div class="label">Sifted Key</div>
-          <div class="value" id="sift">—</div>
+          <div class="value" id="sift">-</div>
         </div>
         <div class="result-box error">
           <div class="label">Error Rate</div>
-          <div class="value" id="error">—</div>
+          <div class="value" id="error">-</div>
         </div>
       </div>
     </div>
@@ -174,9 +174,9 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
       <p>Faded circles: photons discarded because Alice and Bob's bases did not match</p>
       <br>
       <b>Notes</b>
-      <p>Even without Eve, real quantum channels have ~1–5% background noise (QBER). If the error rate exceeds ~11%, Alice and Bob abort — that threshold is where Eve's interference becomes statistically unmistakable.</p>
+      <p>Even without Eve, real quantum channels have ~1–5% background noise (QBER). If the error rate exceeds ~11%, Alice and Bob abort - that threshold is where Eve's interference becomes statistically unmistakable.</p>
       <p>This simulation uses a small qubit count for clarity. In practice, billions of photons would be exchanged and thousands of bits sampled to estimate the error rate.</p>
-      <p>At high photon counts the canvas switches to a compact grid view — individual photons are too small to render meaningfully at hundreds of qubits.</p>
+      <p>At high photon counts the canvas switches to a compact grid view - individual photons are too small to render meaningfully at hundreds of qubits.</p>
     </div>
   </div>
 

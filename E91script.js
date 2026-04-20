@@ -1,7 +1,7 @@
 /*
 Author: Gina Philipose
 File: E91script.js
-Last Update: December 1st, 2025 (proper E91 — entanglement + Bell/CHSH test)
+Last Update: December 1st, 2025 (proper E91 - entanglement + Bell/CHSH test)
 
 E91 differs fundamentally from BB84:
 - An entangled pair source sends one photon to Alice and one to Bob simultaneously
@@ -73,7 +73,7 @@ function measureEntangledPair(aliceAngle, bobAngle, evePresent) {
     const eveBit = Math.round(Math.random());
     // Alice gets Eve's bit (she intercepted Alice's photon)
     const aliceBit = eveBit;
-    // Bob gets partially correlated result — Eve re-emits in random basis
+    // Bob gets partially correlated result - Eve re-emits in random basis
     // This breaks the quantum correlation
     const corr = Math.cos(degToRad(aliceAngle - bobAngle));
     const bobBit = Math.random() < (0.5 + 0.25 * corr) ? 0 : 1;
@@ -184,7 +184,7 @@ function drawCanvas(data, includeEve) {
   const spacing = (W - LABEL_W - PAD) / (n + 1);
   const RADIUS  = Math.min(9, spacing / 2.5);
 
-  const SOURCE_Y = 170; // center — entangled source
+  const SOURCE_Y = 170; // center - entangled source
   const ALICE_Y  = 60;
   const BOB_Y    = 280;
 
@@ -259,13 +259,13 @@ function updateCHSH(S, includeEve) {
   chshBar.style.background = safe ? COLORS.green : COLORS.red;
 
   if (S > 2.6) {
-    chshNote.textContent = `|S| = ${S.toFixed(3)} — strong Bell violation (≤ 2√2 ≈ 2.828). Entanglement is intact, no eavesdropping detected.`;
+    chshNote.textContent = `|S| = ${S.toFixed(3)} - strong Bell violation (≤ 2√2 ≈ 2.828). Entanglement is intact, no eavesdropping detected.`;
     chshNote.style.color = COLORS.green;
   } else if (S > 2) {
-    chshNote.textContent = `|S| = ${S.toFixed(3)} — Bell inequality violated (> 2), but weaker than expected. Small sample size causes variance.`;
+    chshNote.textContent = `|S| = ${S.toFixed(3)} - Bell inequality violated (> 2), but weaker than expected. Small sample size causes variance.`;
     chshNote.style.color = COLORS.amber;
   } else {
-    chshNote.textContent = `|S| = ${S.toFixed(3)} — Bell inequality NOT violated (≤ 2). Entanglement has been broken — Eve is almost certainly present.`;
+    chshNote.textContent = `|S| = ${S.toFixed(3)} - Bell inequality NOT violated (≤ 2). Entanglement has been broken - Eve is almost certainly present.`;
     chshNote.style.color = COLORS.red;
   }
 }

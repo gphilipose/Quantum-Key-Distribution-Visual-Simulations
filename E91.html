@@ -8,7 +8,7 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>E91 — QKD Simulation</title>
+  <title>E91 - QKD Simulation</title>
   <link rel="stylesheet" href="style.css">
   <style>
     .chsh-panel {
@@ -113,7 +113,7 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
     <div class="hero" style="padding-bottom:40px;">
       <div class="hero-eyebrow">Protocol Simulation</div>
       <h1>E91</h1>
-      <p>An entangled photon source distributes one photon to Alice and one to Bob. Security is not just inferred from basis mismatch — it is proven through <strong>Bell inequality violations</strong>. Any eavesdropper collapses the entanglement, and the violation disappears.</p>
+      <p>An entangled photon source distributes one photon to Alice and one to Bob. Security is not just inferred from basis mismatch - it is proven through <strong>Bell inequality violations</strong>. Any eavesdropper collapses the entanglement, and the violation disappears.</p>
     </div>
 
     <div class="sim-panel">
@@ -145,7 +145,7 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
       <div class="chsh-panel">
         <div class="chsh-header">
           <span class="chsh-label">CHSH Bell Parameter |S|</span>
-          <span class="chsh-value" id="chsh-val">—</span>
+          <span class="chsh-value" id="chsh-val">-</span>
           <span class="chsh-max">max quantum: 2√2 ≈ 2.828</span>
         </div>
         <div class="chsh-track">
@@ -162,11 +162,11 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
       <div class="result">
         <div class="result-box key">
           <div class="label">Sifted Key (matched angles)</div>
-          <div class="value" id="sift">—</div>
+          <div class="value" id="sift">-</div>
         </div>
         <div class="result-box error">
           <div class="label">Est. Error Rate</div>
-          <div class="value" id="error">—</div>
+          <div class="value" id="error">-</div>
         </div>
       </div>
     </div>
@@ -174,11 +174,11 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
     <div class="notes">
       <b>How E91 differs from BB84</b>
       <p>BB84 uses prepare-and-measure: Alice prepares photons and sends them. E91 uses entanglement: a source creates pairs and sends one to each party simultaneously. Neither Alice nor Bob controls the initial state.</p>
-      <p>Security in BB84 comes from the disturbance caused by measurement. Security in E91 comes from Bell inequality violations — a mathematical test that only quantum-entangled particles can pass. Classical correlations (including those an eavesdropper might fake) cannot exceed |S| = 2.</p>
+      <p>Security in BB84 comes from the disturbance caused by measurement. Security in E91 comes from Bell inequality violations - a mathematical test that only quantum-entangled particles can pass. Classical correlations (including those an eavesdropper might fake) cannot exceed |S| = 2.</p>
       <p>Alice uses angles 0°, 45°, 90°. Bob uses 45°, 90°, 135°. Pairs where they chose the same angle form the key. Pairs with different angles are used to compute S.</p>
       <br>
       <b>Notes</b>
-      <p>At small pair counts the CHSH value has high variance — use 100+ pairs for stable results.</p>
+      <p>At small pair counts the CHSH value has high variance - use 100+ pairs for stable results.</p>
       <p>When Eve is present, her interception breaks the entanglement. The measured S value drops toward or below 2, flagging her presence.</p>
     </div>
   </div>
