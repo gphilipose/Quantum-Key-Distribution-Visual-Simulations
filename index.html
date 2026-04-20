@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<!--
+Author: Gina Philipose
+HTML File: index.html
+Last Update: December 1st, 2025 (redesigned with full content)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QKD — Quantum Key Distribution</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 32px 0 56px;
+    }
+    .toc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--text-2);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toc-num { font-size: 10px; color: var(--purple); min-width: 18px; }
+
+    .foundations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0 48px;
+    }
+    .found-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .found-card .fc-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--purple-hi);
+      margin-bottom: 16px;
+      display: block;
+    }
+    .found-card ul { list-style: none; padding: 0; }
+    .found-card ul li {
+      font-size: 13px;
+      color: var(--text-2);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+    .found-card ul li:last-child { border-bottom: none; }
+    .found-card ul li::before { content: '—'; color: var(--text-3); flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+
+    .pkc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0 48px;
+    }
+    .pkc-card {
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .pkc-card.pkc-bad  { background: rgba(255,94,108,0.05); border-color: rgba(255,94,108,0.2); }
+    .pkc-card.pkc-good { background: rgba(0,212,180,0.05);  border-color: rgba(0,212,180,0.2); }
+    .pkc-card h3 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.04em;
+    }
+    .pkc-card.pkc-bad h3  { color: var(--red); }
+    .pkc-card.pkc-good h3 { color: var(--teal); }
+    .pkc-card ul { list-style: none; padding: 0; }
+    .pkc-card ul li {
+      font-size: 13px;
+      color: var(--text-2);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .pkc-card ul li:last-child { border-bottom: none; }
+    .pkc-card.pkc-bad  ul li::before { content: '✕'; color: var(--red);  flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+    .pkc-card.pkc-good ul li::before { content: '✓'; color: var(--teal); flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+
+    .proto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 24px 0 48px;
+    }
+    .proto-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+    .proto-pill.featured {
+      border-color: var(--border-hi);
+      color: var(--purple-hi);
+      background: rgba(123,110,246,0.08);
+    }
+    .proto-pill .sub { font-size: 11px; color: var(--text-3); margin-top: 4px; }
+
+    .bb84-list { display: flex; flex-direction: column; gap: 10px; margin: 24px 0 32px; }
+    .bb84-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .bb84-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: rgba(123,110,246,0.15);
+      border: 1px solid var(--border-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .bb84-row .lbl { font-family: var(--font-display); font-size: 12px; color: var(--text-1); margin-bottom: 4px; letter-spacing: 0.02em; }
+    .bb84-row .det { font-size: 12px; color: var(--text-2); }
+
+    .outlook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0 48px;
+    }
+    .outlook-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .outlook-card .oc-head {
+      padding: 14px 18px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    .outlook-card.pqc    .oc-head { background: rgba(123,110,246,0.1); color: var(--purple-hi); }
+    .outlook-card.gov    .oc-head { background: rgba(255,94,108,0.08); color: var(--red); }
+    .outlook-card.future .oc-head { background: rgba(0,212,180,0.08);  color: var(--teal); }
+    .outlook-card ul { list-style: none; padding: 14px 18px; }
+    .outlook-card ul li {
+      font-size: 12px;
+      color: var(--text-2);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    .outlook-card ul li:last-child { border-bottom: none; }
+    .outlook-card ul li::before { content: '—'; color: var(--text-3); flex-shrink: 0; font-size: 11px; margin-top: 1px; }
+
+    .sec { padding-top: 40px; border-top: 1px solid var(--border); margin-bottom: 8px; }
+    .sec-first { border-top: none; padding-top: 0; }
+
+    .sim-cta {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .sim-cta:hover {
+      border-color: var(--purple);
+      box-shadow: 0 0 20px rgba(123,110,246,0.15);
+    }
+    .sim-cta-arrow { font-family: var(--font-display); font-size: 22px; color: var(--purple); }
+
+    @media (max-width: 700px) {
+      .toc-grid, .foundations-grid, .outlook-grid, .proto-grid { grid-template-columns: 1fr; }
+      .pkc-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="logo.png" width="36" height="36" alt="QKD Logo">
+    <span class="site-title">QKD Simulations</span>
+    <div class="buttons">
+      <a href="index.html"><button class="active"><h2><b>QKD</b></h2></button></a>
+      <a href="BB84.html"><button><h2><b>BB84</b></h2></button></a>
+      <a href="E91.html"><button><h2><b>E91</b></h2></button></a>
+      <a href="ref.html"><button><h2><b>References</b></h2></button></a>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-eyebrow">Quantum Cryptography</div>
+      <h1>Secure keys through<br><em>the laws of physics</em></h1>
+      <p>Quantum Key Distribution lets two parties establish a shared secret key over an insecure channel — and mathematically guarantees that any eavesdropper will leave a detectable trace.</p>
+    </div>
+
+    <!-- TOC -->
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">01</span> Foundations &amp; Principles</div>
+      <div class="toc-item"><span class="toc-num">02</span> Comparison to PKC</div>
+      <div class="toc-item"><span class="toc-num">03</span> QKD Protocols</div>
+      <div class="toc-item"><span class="toc-num">04</span> BB84 Protocol</div>
+      <div class="toc-item"><span class="toc-num">05</span> Live Demo</div>
+      <div class="toc-item"><span class="toc-num">06</span> Future Outlook &amp; Alternatives</div>
+    </div>
+
+    <!-- 01 Foundations -->
+    <div class="sec sec-first">
+      <div class="section-label">01</div>
+      <div class="section-title">Foundations and Principles</div>
+      <div class="foundations-grid">
+        <div class="found-card">
+          <span class="fc-label">Quantum Mechanical Principles</span>
+          <ul>
+            <li>Measurement Disturbance Principle</li>
+            <li>No-Cloning Theorem</li>
+            <li>Superposition</li>
+            <li>Entanglement</li>
+          </ul>
+        </div>
+        <div class="found-card">
+          <span class="fc-label">Core Goals</span>
+          <ul>
+            <li>Produce a shared random secret key</li>
+            <li>Use that key for secure message encryption</li>
+          </ul>
+        </div>
+        <div class="found-card">
+          <span class="fc-label">Security Mechanism</span>
+          <ul>
+            <li>Eavesdropping detection</li>
+            <li>Abort key if intrusion is detected</li>
+            <li>Information-theoretic security (laws of physics)</li>
+            <li>Authenticated classical channel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 PKC -->
+    <div class="sec">
+      <div class="section-label">02</div>
+      <div class="section-title">Comparison to Public Key Cryptography</div>
+      <div class="pkc-grid">
+        <div class="pkc-card pkc-bad">
+          <h3>PKC</h3>
+          <ul>
+            <li>Relies on mathematical computational difficulty</li>
+            <li>Vulnerable to quantum computers</li>
+            <li>Eavesdropping is undetectable</li>
+          </ul>
+        </div>
+        <div class="pkc-card pkc-good">
+          <h3>QKD Advantages</h3>
+          <ul>
+            <li>Information-theoretic security (physics-based)</li>
+            <li>Resistant to quantum computer attacks</li>
+            <li>Immediate eavesdropping detection</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 Protocols -->
+    <div class="sec">
+      <div class="section-label">03</div>
+      <div class="section-title">QKD Protocols</div>
+      <div class="proto-grid">
+        <div class="proto-pill featured">BB84 Protocol<div class="sub">Coherent · Decoy-State</div></div>
+        <div class="proto-pill">E91 Protocol</div>
+        <div class="proto-pill">BBM92 Protocol</div>
+        <div class="proto-pill">Measurement Device Independent QKD</div>
+        <div class="proto-pill">Device Independent QKD</div>
+        <div class="proto-pill">Twin-Field QKD</div>
+        <div class="proto-pill">Counterfactual QKD</div>
+        <div class="proto-pill">Quantum Secret Sharing Protocol</div>
+        <div class="proto-pill">Kak's Three-Stage Protocol</div>
+        <div class="proto-pill">Continuous Variable QKD</div>
+        <div class="proto-pill">Discrete Variable QKD</div>
+        <div class="proto-pill">SARG04 Protocol</div>
+        <div class="proto-pill">Coherent One Way Protocol</div>
+        <div class="proto-pill">Distributed Phase Shifting Protocol</div>
+        <div class="proto-pill">Round Robin (RR) Protocol</div>
+        <div class="proto-pill">Semi-QKD</div>
+        <div class="proto-pill">Quantum Conference Key Distribution Protocol</div>
+      </div>
+    </div>
+
+    <!-- 04 BB84 -->
+    <div class="sec">
+      <div class="section-label">04</div>
+      <div class="section-title">BB84 — Bennett &amp; Brassard, 1984</div>
+      <div class="bb84-list">
+        <div class="bb84-row">
+          <div class="bb84-icon">①</div>
+          <div>
+            <div class="lbl">First and foundational protocol</div>
+            <div class="det">The original QKD scheme, still the most widely studied and deployed.</div>
+          </div>
+        </div>
+        <div class="bb84-row">
+          <div class="bb84-icon">⚛</div>
+          <div>
+            <div class="lbl">Principles used</div>
+            <div class="det">Superposition · No-Cloning Theorem</div>
+          </div>
+        </div>
+        <div class="bb84-row">
+          <div class="bb84-icon">◎</div>
+          <div>
+            <div class="lbl">Qubits encoded onto photons</div>
+            <div class="det">Each bit is carried by a single photon's polarization state.</div>
+          </div>
+        </div>
+        <div class="bb84-row">
+          <div class="bb84-icon">±</div>
+          <div>
+            <div class="lbl">Encoding using conjugate bases</div>
+            <div class="det">Rectilinear basis (+): vertical = 0, horizontal = 1 &nbsp;·&nbsp; Diagonal basis (×): 45° = 0, 135° = 1</div>
+          </div>
+        </div>
+        <div class="bb84-row">
+          <div class="bb84-icon">🔒</div>
+          <div>
+            <div class="lbl">Security guarantee</div>
+            <div class="det">Measurement disturbs quantum states → any eavesdropping is revealed through elevated error rates in the sifted key.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 Demo CTA -->
+      <div class="section-label" style="margin-top:32px">05</div>
+      <div class="section-title">Live Demo</div>
+      <a href="BB84.html" class="sim-cta">
+        <div>
+          <div class="card-tag tag-bb84" style="margin-bottom:10px">Interactive simulation</div>
+          <div style="font-family:var(--font-display); font-size:15px; color:var(--text-1);">Try the BB84 simulation</div>
+          <div style="font-size:13px; color:var(--text-2); margin-top:6px;">Adjust photon count, toggle Eve, and watch the sifted key and error rate update in real time.</div>
+        </div>
+        <span class="sim-cta-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- 06 Future Outlook -->
+    <div class="sec" style="margin-top:48px">
+      <div class="section-label">06</div>
+      <div class="section-title">Future Outlook and Alternatives</div>
+      <div class="outlook-grid">
+        <div class="outlook-card pqc">
+          <div class="oc-head">Primary Alternative — PQC</div>
+          <ul>
+            <li>Classical implementation — no special hardware needed</li>
+            <li>Functional completeness — handles authentication and more</li>
+            <li>Lower cost and easier deployment at scale</li>
+          </ul>
+        </div>
+        <div class="outlook-card gov">
+          <div class="oc-head">Governmental Position &amp; QKD Depreciation</div>
+          <ul>
+            <li>Reliance on trusted nodes / relays</li>
+            <li>High cost and specialization</li>
+            <li>Security is implementation-dependent</li>
+            <li>Currently niche application status</li>
+          </ul>
+        </div>
+        <div class="outlook-card future">
+          <div class="oc-head">Future Outlook</div>
+          <ul>
+            <li>Overcoming distance limitations via quantum repeaters</li>
+            <li>Future research challenges for network security</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

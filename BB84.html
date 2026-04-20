@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!--
+Author: Gina Philipose
+HTML File: BB84.html
+Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count display)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BB84 — QKD Simulation</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .mode-toggle {
+      display: flex;
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      gap: 3px;
+    }
+    .mode-btn {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      color: var(--text-3);
+      background: transparent;
+      transition: all 0.2s;
+    }
+    .mode-btn.active { background: var(--purple-dim); color: var(--purple-hi); border: 1px solid var(--border-hi); }
+
+    .step-nav {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-3);
+    }
+    .step-nav.visible { display: flex; }
+    .step-dots { display: flex; gap: 6px; flex: 1; }
+    .step-dot { height: 4px; flex: 1; border-radius: 2px; background: var(--border); transition: background 0.3s; cursor: pointer; }
+    .step-dot.done    { background: var(--purple-dim); }
+    .step-dot.current { background: var(--purple); }
+    .step-btn {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      color: var(--text-2);
+      background: transparent;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .step-btn:hover { border-color: var(--border-hi); color: var(--text-1); }
+    .step-btn:disabled { opacity: 0.3; cursor: default; }
+    .step-btn.primary { background: var(--purple-dim); border-color: var(--border-hi); color: var(--purple-hi); }
+
+    .step-explain {
+      display: none;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(123,110,246,0.05);
+    }
+    .step-explain.visible { display: block; }
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple-hi);
+      margin-bottom: 6px;
+    }
+    .step-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; max-width: 700px; }
+    .step-desc strong { color: var(--text-1); font-weight: 500; }
+
+    .noise-note {
+      font-size: 12px;
+      color: #f0a500;
+      font-family: var(--font-display);
+      padding: 10px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(240,165,0,0.04);
+      display: none;
+      letter-spacing: 0.02em;
+    }
+    .noise-note.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="logo.png" width="36" height="36" alt="QKD Logo">
+    <span class="site-title">QKD Simulations</span>
+    <div class="buttons">
+      <a href="index.html"><button><h2><b>QKD</b></h2></button></a>
+      <a href="BB84.html"><button class="active"><h2><b>BB84</b></h2></button></a>
+      <a href="E91.html"><button><h2><b>E91</b></h2></button></a>
+      <a href="ref.html"><button><h2><b>References</b></h2></button></a>
+    </div>
+  </div>
+
+  <div class="page-wrap">
+    <div class="hero" style="padding-bottom:40px;">
+      <div class="hero-eyebrow">Protocol Simulation</div>
+      <h1>BB84</h1>
+      <p>Alice encodes bits as photon polarizations in a randomly chosen basis. Bob measures in his own random basis. They discard bits where their bases differed — leaving a shared secret key.</p>
+    </div>
+
+    <div class="sim-panel">
+      <div class="sim-toolbar">
+        <div class="control">
+          <label>Photons</label>
+          <input type="range" id="qubits" min="3" max="400" value="12">
+          <span id="qubitnum">12</span>
+        </div>
+        <label class="eve-label">
+          <input type="checkbox" id="eve"> Include Eve
+        </label>
+        <div class="mode-toggle">
+          <button class="mode-btn active" id="mode-full">Full run</button>
+          <button class="mode-btn" id="mode-step">Step by step</button>
+        </div>
+        <button id="run">Run Simulation</button>
+      </div>
+
+      <div class="step-nav" id="step-nav">
+        <div class="step-dots" id="step-dots"></div>
+        <button class="step-btn" id="btn-prev" disabled>← Prev</button>
+        <button class="step-btn primary" id="btn-next">Next →</button>
+      </div>
+
+      <div class="step-explain" id="step-explain">
+        <div class="step-title" id="step-title"></div>
+        <div class="step-desc"  id="step-desc"></div>
+      </div>
+
+      <div class="noise-note" id="noise-note"></div>
+
+      <div class="canvas-wrap">
+        <p class="bits-note"><span class="dot-blue">●</span> Bit 0 &nbsp; <span class="dot-red">●</span> Bit 1 &nbsp;&nbsp; Faded = discarded (bases differ)</p>
+        <br>
+        <canvas id="canvas" width="1000" height="400"></canvas>
+      </div>
+
+      <div class="result">
+        <div class="result-box key">
+          <div class="label">Sifted Key</div>
+          <div class="value" id="sift">—</div>
+        </div>
+        <div class="result-box error">
+          <div class="label">Error Rate</div>
+          <div class="value" id="error">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <b>Legend</b>
+      <p>Sender: Alice &nbsp;|&nbsp; Receiver: Bob</p>
+      <p>Circles represent photons / qubits</p>
+      <p>Blue = bit 0 &nbsp;|&nbsp; Red = bit 1</p>
+      <p>Rectilinear basis (+): vertical = 0, horizontal = 1</p>
+      <p>Diagonal basis (×): 45° top-left to bottom-right = 0; 135° = 1</p>
+      <p>Faded circles: photons discarded because Alice and Bob's bases did not match</p>
+      <br>
+      <b>Notes</b>
+      <p>Even without Eve, real quantum channels have ~1–5% background noise (QBER). If the error rate exceeds ~11%, Alice and Bob abort — that threshold is where Eve's interference becomes statistically unmistakable.</p>
+      <p>This simulation uses a small qubit count for clarity. In practice, billions of photons would be exchanged and thousands of bits sampled to estimate the error rate.</p>
+      <p>At high photon counts the canvas switches to a compact grid view — individual photons are too small to render meaningfully at hundreds of qubits.</p>
+    </div>
+  </div>
+
+  <script src="BB84script.js"></script>
+</body>
+</html>
