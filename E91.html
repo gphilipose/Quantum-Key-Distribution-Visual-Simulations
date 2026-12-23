@@ -18,8 +18,6 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
     }
     .chsh-header {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
       align-items: baseline;
       gap: 16px;
       margin-bottom: 14px;
@@ -84,7 +82,6 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
 
     .angle-legend {
       display: flex;
-      justify-content: center;
       gap: 20px;
       flex-wrap: wrap;
       padding: 14px 28px;
@@ -102,7 +99,8 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
 <body>
 
   <div class="header">
-    <img src="logo.png" width="110" height="100" alt="QKD Logo">
+    <img src="logo.png" width="36" height="36" alt="QKD Logo">
+    <span class="site-title">QKD Simulations</span>
     <div class="buttons">
       <a href="index.html"><button><h2><b>QKD</b></h2></button></a>
       <a href="BB84.html"><button><h2><b>BB84</b></h2></button></a>
@@ -112,10 +110,13 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
   </div>
 
   <div class="page-wrap">
-    <div class="content">
+    <div class="hero" style="padding-bottom:40px;">
+      <div class="hero-eyebrow">Protocol Simulation</div>
       <h1>E91</h1>
       <p>An entangled photon source distributes one photon to Alice and one to Bob. Security is not just inferred from basis mismatch - it is proven through <strong>Bell inequality violations</strong>. Any eavesdropper collapses the entanglement, and the violation disappears.</p>
+    </div>
 
+    <div class="sim-panel">
       <div class="sim-toolbar">
         <div class="control">
           <label>Entangled Pairs</label>
@@ -136,6 +137,7 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
 
       <div class="canvas-wrap">
         <p class="bits-note"><span class="dot-blue">●</span> Bit 0 &nbsp; <span class="dot-red">●</span> Bit 1 &nbsp;&nbsp; Faded = different angles, used for CHSH Bell test</p>
+        <br>
         <canvas id="canvas" width="1000" height="340"></canvas>
       </div>
 
@@ -158,22 +160,26 @@ Last Update: December 1st, 2025 (proper E91 with Bell/CHSH test)
       </div>
 
       <div class="result">
-        <h3>Sifted Key (matched angles): <span id="sift">-</span></h3>
-        <h3>Est. Error Rate: <span id="error">-</span></h3>
+        <div class="result-box key">
+          <div class="label">Sifted Key (matched angles)</div>
+          <div class="value" id="sift">-</div>
+        </div>
+        <div class="result-box error">
+          <div class="label">Est. Error Rate</div>
+          <div class="value" id="error">-</div>
+        </div>
       </div>
     </div>
 
     <div class="notes">
       <b>How E91 differs from BB84</b>
-      <p>- BB84 uses prepare-and-measure: Alice prepares photons and sends them. E91 uses entanglement: a source creates pairs and sends one to each party simultaneously. Neither Alice nor Bob controls the initial state.</p>
-      <p>- Security in BB84 comes from the disturbance caused by measurement. Security in E91 comes from Bell inequality violations - a mathematical test that only quantum-entangled particles can pass. Classical correlations (including those an eavesdropper might fake) cannot exceed |S| = 2.</p>
-      <p>- Alice uses angles 0°, 45°, 90°. Bob uses 45°, 90°, 135°. Pairs where they chose the same angle form the key. Pairs with different angles are used to compute S.</p>
+      <p>BB84 uses prepare-and-measure: Alice prepares photons and sends them. E91 uses entanglement: a source creates pairs and sends one to each party simultaneously. Neither Alice nor Bob controls the initial state.</p>
+      <p>Security in BB84 comes from the disturbance caused by measurement. Security in E91 comes from Bell inequality violations - a mathematical test that only quantum-entangled particles can pass. Classical correlations (including those an eavesdropper might fake) cannot exceed |S| = 2.</p>
+      <p>Alice uses angles 0°, 45°, 90°. Bob uses 45°, 90°, 135°. Pairs where they chose the same angle form the key. Pairs with different angles are used to compute S.</p>
       <br>
       <b>Notes</b>
-      <p>- At small pair counts the CHSH value has high variance - use 100+ pairs for stable results.</p>
-      <p>- The error rate counts matched-angle pairs where Bob's bit is not the opposite of Alice's. This simulation has no channel noise, so it is 0% without Eve and averages about 25% with her.</p>
-      <p>- Angle labels are hidden when there are too many pairs to fit them.</p>
-      <p>- When Eve is present, her interception breaks the entanglement. The measured S value drops toward or below 2, flagging her presence.</p>
+      <p>At small pair counts the CHSH value has high variance - use 100+ pairs for stable results.</p>
+      <p>When Eve is present, her interception breaks the entanglement. The measured S value drops toward or below 2, flagging her presence.</p>
     </div>
   </div>
 
