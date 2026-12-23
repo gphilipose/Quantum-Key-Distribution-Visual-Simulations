@@ -41,6 +41,7 @@ body {
   font-size: 15px;
   line-height: 1.65;
   min-height: 100vh;
+  padding: 8px;
 }
 
 /* ── Noise overlay ─────────────────────────────── */
@@ -56,42 +57,27 @@ body::before {
 
 /* ── Header / Nav ──────────────────────────────── */
 .header {
-  background: rgba(10, 9, 20, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  padding: 0 40px;
-  height: 64px;
-  gap: 40px;
+  flex-wrap: wrap;
 }
 
 .header img {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
   object-fit: contain;
   filter: drop-shadow(0 0 8px rgba(123, 110, 246, 0.6));
-}
-
-.header .site-title {
-  font-family: var(--font-display);
-  font-size: 13px;
-  color: var(--purple-hi);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .buttons {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-left: auto;
+  flex-wrap: wrap;
+  gap: 4px clamp(8px, 7vw, 120px);
+  margin-left: clamp(8px, 7vw, 120px);
 }
 
 .buttons a { text-decoration: none; }
@@ -101,7 +87,7 @@ body::before {
   border: none;
   color: var(--text-2);
   font-family: var(--font-display);
-  font-size: 11px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 8px 18px;
@@ -133,85 +119,39 @@ body::before {
 
 /* ── Page wrapper ──────────────────────────────── */
 .page-wrap {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 32px 80px;
   position: relative;
   z-index: 1;
 }
 
-/* ── Content area (legacy support) ────────────── */
+/* ── Main box: title, controls, canvas, results ── */
 .content {
-  text-align: left;
-  margin-top: 0;
-  border: none;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-align: center;
+  margin-top: 10px;
 }
 
 .content h1 {
-  font-family: var(--font-display);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--purple);
-  margin: 48px 0 6px;
-}
-
-/* ── Hero section ──────────────────────────────── */
-.hero {
-  padding: 80px 0 60px;
-  position: relative;
-}
-
-.hero::before {
-  content: '';
-  position: absolute;
-  top: 0; left: -32px; right: -32px; bottom: 0;
-  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(108, 92, 231, 0.12) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.hero-eyebrow {
-  font-family: var(--font-display);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  display: block;
-  width: 28px; height: 1px;
-  background: var(--teal);
-  opacity: 0.6;
-}
-
-.hero h1 {
   font-family: var(--font-display);
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--text-1);
-  margin-bottom: 24px;
-  text-transform: none;
+  margin: 28px 16px 16px;
 }
 
-.hero h1 em {
-  font-style: normal;
-  color: var(--purple-hi);
-}
-
-.hero p {
+.content > p {
   font-size: 16px;
   color: var(--text-2);
-  max-width: 560px;
-  line-height: 1.75;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 0 16px;
 }
+
+.content > p b { color: var(--purple-hi); }
 
 /* ── Protocol cards ────────────────────────────── */
 .protocol-grid {
@@ -324,29 +264,24 @@ body::before {
 }
 
 /* ── Simulation panel ──────────────────────────── */
-.sim-panel {
-  background: var(--bg-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  margin-top: 40px;
-}
-
 .sim-toolbar {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 14px 30px;
   flex-wrap: wrap;
   padding: 20px 28px;
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-3);
 }
 
 .control {
+  flex-basis: 100%; /* slider gets its own line */
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  text-align: left;
 }
 
 .control label {
@@ -429,7 +364,6 @@ input[type='checkbox']:checked::after {
 
 /* Run button */
 #run, #run-e91 {
-  margin-left: auto;
   background: var(--purple-dim);
   border: 1px solid var(--border-hi);
   color: var(--purple-hi);
@@ -452,12 +386,14 @@ input[type='checkbox']:checked::after {
 
 /* ── Canvas ────────────────────────────────────── */
 .canvas-wrap {
-  padding: 28px;
+  padding: 12px 28px 28px;
 }
 
 canvas {
   display: block;
   width: 100%;
+  max-width: 1000px;
+  margin: 12px auto 0;
   height: auto;
   border-radius: var(--radius);
   background: var(--bg-card) !important;
@@ -466,60 +402,31 @@ canvas {
 
 /* ── Results ───────────────────────────────────── */
 .result {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
   border-top: 1px solid var(--border);
-  background: var(--border);
-}
-
-.result-box {
   background: var(--bg-3);
-  padding: 20px 28px;
+  padding: 18px 28px;
 }
 
-.result-box .label {
-  font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-3);
-  margin-bottom: 8px;
-}
-
-.result-box .value {
+.result h3 {
   font-family: var(--font-display);
   font-size: 16px;
-  color: var(--text-1);
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  color: var(--text-2);
+  padding: 6px 0;
   word-break: break-all;
 }
 
-.result-box.error .value { color: var(--red); }
-.result-box.key .value   { color: var(--teal); }
-
-/* ── Compact result (old .result h3 style) ─────── */
-.result h3 {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-2);
-  padding: 16px 28px;
-  border-top: 1px solid var(--border);
-}
-
-.result h3 span {
-  color: var(--teal);
-  font-weight: 700;
-}
+.result h3 span { font-weight: 700; letter-spacing: 0.08em; }
+#sift  { color: var(--teal); }
+#error { color: var(--red); }
 
 /* ── Notes / Legend ────────────────────────────── */
 .notes {
   background: var(--bg-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  margin-top: 32px;
+  padding: 24px;
+  margin-top: 10px;
 }
 
 .notes b, .notes h2 {
@@ -541,6 +448,7 @@ canvas {
 }
 
 .notes h1 {
+  text-align: center;
   font-family: var(--font-display);
   font-size: 24px;
   color: var(--text-1);
@@ -610,11 +518,10 @@ canvas {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero, .protocol-grid, .sim-panel, .notes, .info-row {
+.content, .protocol-grid, .notes, .info-row {
   animation: fadeUp 0.5s ease both;
 }
 .protocol-grid { animation-delay: 0.08s; }
-.sim-panel { animation-delay: 0.14s; }
 
 /* ── Bits color reference ──────────────────────── */
 .bits-note {
@@ -630,11 +537,7 @@ canvas {
 
 /* ── Responsive ────────────────────────────────── */
 @media (max-width: 640px) {
-  .header { padding: 0 20px; }
-  .page-wrap { padding: 0 16px 60px; }
   .sim-toolbar { padding: 16px; }
   .canvas-wrap { padding: 16px; }
-  .result { grid-template-columns: 1fr; }
   .info-row { grid-template-columns: 1fr; }
-  #run, #run-e91 { margin-left: 0; }
 }

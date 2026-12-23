@@ -9,6 +9,7 @@ const ctx      = canvas.getContext('2d');
 const qubits   = document.getElementById('qubits');
 const qubitnum = document.getElementById('qubitnum');
 const eve      = document.getElementById('eve');
+const noise    = document.getElementById('noise');
 const run      = document.getElementById('run');
 const sift     = document.getElementById('sift');
 const error    = document.getElementById('error');
@@ -35,7 +36,7 @@ const COLORS = {
   grid:    'rgba(130,110,255,0.06)',
 };
 
-// Baseline noise even without Eve (~3%)
+// Baseline noise even without Eve (~3%), used when "Channel noise" is checked
 const NOISE_RATE = 0.03;
 
 // Step definitions
@@ -106,22 +107,36 @@ function applyNoise(bit) {
   return Math.random() < NOISE_RATE ? bit ^ 1 : bit;
 }
 
-function runBB84(n, includeEve) {
+// Sending Alice's photons to Bob, with Eve intercepting and resending if she is present
+function transmit(aliceBits, aliceBases, bobBases, includeEve, includeNoise) {
+  const n = aliceBits.length;
+  const eveBases = includeEve ? randomBits(n) : null;
+  const eveBits  = includeEve ? [] : null;
+  const bobResults = [];
+
+  for (let i = 0; i < n; i++) {
+    let bit  = aliceBits[i];
+    let base = aliceBases[i];
+    if (includeEve) {
+      // Eve measures, then resends what she saw in her own basis
+      bit  = measure(bit, base, eveBases[i]);
+      base = eveBases[i];
+      eveBits.push(bit);
+    }
+    const bobBit = measure(bit, base, bobBases[i]);
+    // Apply baseline noise to simulate real channel imperfections
+    bobResults.push(includeNoise ? applyNoise(bobBit) : bobBit);
+  }
+  return {eveBases, eveBits, bobResults};
+}
+
+function runBB84(n, includeEve, includeNoise) {
   const aliceBits  = randomBits(n);
   const aliceBases = randomBits(n);
   const bobBases   = randomBits(n);
-  let eveBases = includeEve ? randomBits(n) : null;
-
-  const bobResults = [];
-  for (let i = 0; i < n; i++) {
-    let bit = aliceBits[i];
-    if (includeEve) bit = measure(bit, aliceBases[i], eveBases[i]);
-    // Apply baseline noise to simulate real channel imperfections
-    let bobBit = measure(bit, aliceBases[i], bobBases[i]);
-    bobBit = applyNoise(bobBit);
-    bobResults.push(bobBit);
-  }
-  return {aliceBits, aliceBases, eveBases, bobBases, bobResults};
+  // includeEve and includeNoise are saved so the run keeps the settings it started with
+  return {aliceBits, aliceBases, bobBases, includeEve, includeNoise,
+    ...transmit(aliceBits, aliceBases, bobBases, includeEve, includeNoise)};
 }
 
 function getSiftedKey(aliceBits, aliceBases, bobResults, bobBases) {
@@ -161,7 +176,7 @@ function drawCanvas(data, step = 'all') {
 }
 
 function drawPhotons(data, W, dpr, step) {
-  const {aliceBits, aliceBases, eveBases, bobResults, bobBases, includeEve} = data;
+  const {aliceBits, aliceBases, eveBases, eveBits, bobResults, bobBases, includeEve} = data;
   const n = aliceBits.length;
   const showEve = includeEve && (step === 'eve' || step === 'bob' || step === 'sift' || step === 'error' || step === 'all');
   const rows = showEve ? 3 : 2;
@@ -216,8 +231,7 @@ function drawPhotons(data, W, dpr, step) {
 
     // Eve photon
     if (showEve && eveBases) {
-      const eveR = measure(aliceBits[i], aliceBases[i], eveBases[i]);
-      const eCol = eveR === 0 ? COLORS.green : COLORS.amber;
+      const eCol = eveBits[i] === 0 ? COLORS.green : COLORS.amber;
       drawPhoton(x, rowY[1], RADIUS, eCol, alpha, bases[eveBases[i]]);
     }
 
@@ -262,7 +276,7 @@ function drawPhoton(x, y, r, color, alpha, baseChar) {
 
 // Grid view for high photon counts
 function drawGrid(data, W, dpr, step) {
-  const {aliceBits, aliceBases, eveBases, bobResults, bobBases, includeEve} = data;
+  const {aliceBits, aliceBases, eveBases, eveBits, bobResults, bobBases, includeEve} = data;
   const n = aliceBits.length;
   const showEve = includeEve && ['eve','bob','sift','error','all'].includes(step);
   const rows = showEve ? 3 : 2;
@@ -303,7 +317,6 @@ function drawGrid(data, W, dpr, step) {
 
   drawRow('Alice', '#a89dff', aliceBits, aliceBases, 20);
   if (showEve && eveBases) {
-    const eveBits = eveBases.map((eb, i) => measure(aliceBits[i], aliceBases[i], eb));
     drawRow('Eve', '#00d4b4', eveBits, eveBases, 20 + rowH);
     if (showBob) drawRow('Bob', '#a89dff', bobResults, bobBases, 20 + rowH * 2);
   } else {
@@ -372,11 +385,14 @@ function renderStep() {
     'eve-explain': 'all',  // show full canvas including Eve row (if present)
   };
 
-  // For eve-explain step: always show Eve row. If Eve wasn't in this run, generate her bases now.
+  // For eve-explain step: always show Eve row. If Eve wasn't in this run, resend the same
+  // photons with her listening (saved so it stays the same when going back and forth).
   let drawData = simData;
-  if (s.show === 'eve-explain') {
-    const eveBases = simData.eveBases || randomBits(simData.aliceBits.length);
-    drawData = {...simData, eveBases, includeEve: true};
+  if (s.show === 'eve-explain' && !includeEve) {
+    if (!simData.withEve) {
+      simData.withEve = transmit(simData.aliceBits, simData.aliceBases, simData.bobBases, true, simData.includeNoise);
+    }
+    drawData = {...simData, ...simData.withEve, includeEve: true};
   }
   drawCanvas(drawData, showMap[s.show] || 'all');
 
@@ -386,7 +402,7 @@ function renderStep() {
     const errorRate = getErrorRate(simData.aliceBits, simData.aliceBases, simData.bobResults, simData.bobBases);
     sift.textContent  = sifted.length ? sifted.join('') : '(no matching bases)';
     error.textContent = `${errorRate.toFixed(1)}%`;
-    updateNoiseNote(errorRate, includeEve);
+    updateNoiseNote(errorRate, includeEve, simData.includeNoise);
   } else {
     sift.textContent  = '-';
     error.textContent = '-';
@@ -401,10 +417,9 @@ btnNext.onclick = () => {
     currentStep++;
     renderStep();
   } else {
-    // restart - re-run with same Eve setting that was locked in
+    // restart - re-run with same Eve and noise settings that were locked in
     currentStep = 0;
-    simData = runBB84(parseInt(qubits.value), includeEve);
-    simData.includeEve = includeEve;
+    simData = runBB84(parseInt(qubits.value), includeEve, simData.includeNoise);
     buildStepDots(steps.length);
     renderStep();
   }
@@ -414,13 +429,17 @@ btnPrev.onclick = () => {
   if (currentStep > 0) { currentStep--; renderStep(); }
 };
 
-function updateNoiseNote(errorRate, includeEve) {
+function updateNoiseNote(errorRate, includeEve, includeNoise) {
   const threshold = 11;
   let msg = '';
-  if (errorRate > threshold) {
+  if (errorRate > threshold && !includeEve) {
+    msg = `⚠ Error rate ${errorRate.toFixed(1)}% exceeds the ~11% abort threshold, but Eve was not present - this is channel noise in a small sample. Alice and Bob could not tell the difference and would discard this key. Try more photons.`;
+  } else if (errorRate > threshold) {
     msg = `⚠ Error rate ${errorRate.toFixed(1)}% exceeds the ~11% abort threshold - Eve's presence is statistically detectable. Alice and Bob would discard this key.`;
   } else if (includeEve) {
     msg = `Error rate ${errorRate.toFixed(1)}% - Eve was present but got lucky with basis choices this run. Repeat with more photons to see the rate rise.`;
+  } else if (!includeNoise) {
+    msg = `Error rate ${errorRate.toFixed(1)}% - perfect channel (no noise, no Eve). Every bit with matching bases agrees.`;
   } else {
     msg = `Error rate ${errorRate.toFixed(1)}% - baseline channel noise only (no Eve). Real channels typically show 1–5% QBER even without eavesdropping.`;
   }
@@ -433,8 +452,7 @@ function updateNoiseNote(errorRate, includeEve) {
 run.onclick = () => {
   const n          = parseInt(qubits.value);
   const includeEve = eve.checked;
-  simData = runBB84(n, includeEve);
-  simData.includeEve = includeEve; // lock in at run time
+  simData = runBB84(n, includeEve, noise.checked);
 
   if (stepMode) {
     currentStep = 0;
@@ -447,7 +465,7 @@ run.onclick = () => {
     const errorRate = getErrorRate(simData.aliceBits, simData.aliceBases, simData.bobResults, simData.bobBases);
     sift.textContent  = sifted.length ? sifted.join('') : '(no matching bases)';
     error.textContent = `${errorRate.toFixed(1)}%`;
-    updateNoiseNote(errorRate, includeEve);
+    updateNoiseNote(errorRate, includeEve, simData.includeNoise);
   }
 };
 

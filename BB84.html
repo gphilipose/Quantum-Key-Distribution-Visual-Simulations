@@ -80,7 +80,7 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
       color: var(--purple-hi);
       margin-bottom: 6px;
     }
-    .step-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; max-width: 700px; }
+    .step-desc { font-size: 13px; color: var(--text-2); line-height: 1.65; max-width: 800px; margin: 0 auto; }
     .step-desc strong { color: var(--text-1); font-weight: 500; }
 
     .noise-note {
@@ -99,8 +99,7 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
 <body>
 
   <div class="header">
-    <img src="logo.png" width="36" height="36" alt="QKD Logo">
-    <span class="site-title">QKD Simulations</span>
+    <img src="logo.png" width="110" height="100" alt="QKD Logo">
     <div class="buttons">
       <a href="index.html"><button><h2><b>QKD</b></h2></button></a>
       <a href="BB84.html"><button class="active"><h2><b>BB84</b></h2></button></a>
@@ -110,13 +109,10 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
   </div>
 
   <div class="page-wrap">
-    <div class="hero" style="padding-bottom:40px;">
-      <div class="hero-eyebrow">Protocol Simulation</div>
+    <div class="content">
       <h1>BB84</h1>
       <p>Alice encodes bits as photon polarizations in a randomly chosen basis. Bob measures in his own random basis. They discard bits where their bases differed - leaving a shared secret key.</p>
-    </div>
 
-    <div class="sim-panel">
       <div class="sim-toolbar">
         <div class="control">
           <label>Photons</label>
@@ -125,6 +121,9 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
         </div>
         <label class="eve-label">
           <input type="checkbox" id="eve"> Include Eve
+        </label>
+        <label class="eve-label">
+          <input type="checkbox" id="noise" checked> Channel noise
         </label>
         <div class="mode-toggle">
           <button class="mode-btn active" id="mode-full">Full run</button>
@@ -148,35 +147,29 @@ Last Update: December 1st, 2025 (step-by-step mode, noise floor, high-count disp
 
       <div class="canvas-wrap">
         <p class="bits-note"><span class="dot-blue">●</span> Bit 0 &nbsp; <span class="dot-red">●</span> Bit 1 &nbsp;&nbsp; Faded = discarded (bases differ)</p>
-        <br>
         <canvas id="canvas" width="1000" height="400"></canvas>
       </div>
 
       <div class="result">
-        <div class="result-box key">
-          <div class="label">Sifted Key</div>
-          <div class="value" id="sift">-</div>
-        </div>
-        <div class="result-box error">
-          <div class="label">Error Rate</div>
-          <div class="value" id="error">-</div>
-        </div>
+        <h3>Sifted Key: <span id="sift">-</span></h3>
+        <h3>Error Rate: <span id="error">-</span></h3>
       </div>
     </div>
 
     <div class="notes">
       <b>Legend</b>
-      <p>Sender: Alice &nbsp;|&nbsp; Receiver: Bob</p>
-      <p>Circles represent photons / qubits</p>
-      <p>Blue = bit 0 &nbsp;|&nbsp; Red = bit 1</p>
-      <p>Rectilinear basis (+): vertical = 0, horizontal = 1</p>
-      <p>Diagonal basis (×): 45° top-left to bottom-right = 0; 135° = 1</p>
-      <p>Faded circles: photons discarded because Alice and Bob's bases did not match</p>
+      <p>- Sender: Alice &nbsp;|&nbsp; Receiver: Bob</p>
+      <p>- Circles represent photons / qubits</p>
+      <p>- Blue = bit 0 &nbsp;|&nbsp; Red = bit 1</p>
+      <p>- Rectilinear basis (+): vertical = 0, horizontal = 1</p>
+      <p>- Diagonal basis (×): 45° top-left to bottom-right = 0; 135° = 1</p>
+      <p>- Faded circles: photons discarded because Alice and Bob's bases did not match</p>
       <br>
       <b>Notes</b>
-      <p>Even without Eve, real quantum channels have ~1–5% background noise (QBER). If the error rate exceeds ~11%, Alice and Bob abort - that threshold is where Eve's interference becomes statistically unmistakable.</p>
-      <p>This simulation uses a small qubit count for clarity. In practice, billions of photons would be exchanged and thousands of bits sampled to estimate the error rate.</p>
-      <p>At high photon counts the canvas switches to a compact grid view - individual photons are too small to render meaningfully at hundreds of qubits.</p>
+      <p>- Even without Eve, real quantum channels have ~1–5% background noise (QBER). If the error rate exceeds ~11%, Alice and Bob abort - that threshold is where Eve's interference becomes statistically unmistakable.</p>
+      <p>- Channel noise flips about 3% of Bob's bits. Turn it off to see a perfect channel, where the error rate is always 0% unless Eve is listening.</p>
+      <p>- This simulation uses a small qubit count for clarity. In practice, billions of photons would be exchanged and thousands of bits sampled to estimate the error rate.</p>
+      <p>- At high photon counts the canvas switches to a compact grid view - individual photons are too small to render meaningfully at hundreds of qubits.</p>
     </div>
   </div>
 
